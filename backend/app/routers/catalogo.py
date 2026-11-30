@@ -27,6 +27,7 @@ PopularidadeUpdate,
 
 router = APIRouter(prefix="/musicas", tags=["Catálogo"])
 
+
 @router.get("", response_model=list[MusicaOut], tags=["Catálogo"])
 def listar_musicas(
     termo: str = "",
@@ -38,35 +39,21 @@ def listar_musicas(
     """Lista músicas com filtros por termo, artista ou álbum."""
     try:
         with get_engine().connect() as conn:
-            rows = catalogo_repo.listar_musicas(conn, termo=termo, artista=artista, album=album, limit=limit, offset=offset)
-            if rows:
-                return [MusicaOut(**r) for r in rows]
-    except Exception:
-        pass
+            rows = catalogo_repo.listar_musicas(
+                conn,
+                termo=termo,
+                artista=artista,
+                album=album,
+                limit=limit,
+                offset=offset,
+            )
+            return [MusicaOut(**r) for r in rows]
 
-    # Fallback seguro com mock do Marco 0
-    return [
-        MusicaOut(
-            id_musica=1,
-            titulo="In the End",
-            artista="Linkin Park",
-            album="Hybrid Theory",
-            popularity=88,
-            danceability=0.556,
-            energy=0.864,
-            tempo=105.14,
-        ),
-        MusicaOut(
-            id_musica=2,
-            titulo="Numb",
-            artista="Linkin Park",
-            album="Meteora",
-            popularity=89,
-            danceability=0.496,
-            energy=0.863,
-            tempo=110.02,
-        ),
-    ]
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Erro ao listar músicas: {e}",
+        )
 
 
 @router.get("/{id_musica}", response_model=MusicaDetalheOut, tags=["Catálogo"])
@@ -75,24 +62,22 @@ def detalhe_musica(id_musica: int):
     try:
         with get_engine().connect() as conn:
             row = catalogo_repo.buscar_detalhe_musica(conn, id_musica)
+
             if row:
                 return MusicaDetalheOut(**row)
-    except Exception:
-        pass
 
-    return MusicaDetalheOut(
-        id_musica=id_musica,
-        titulo="In the End",
-        artista="Linkin Park",
-        album="Hybrid Theory",
-        popularity=88,
-        danceability=0.556,
-        energy=0.864,
-        tempo=105.14,
-        total_reviews=1,
-        nota_comunidade=9.5,
-    )
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Música não encontrada",
+            )
 
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail=f"Erro ao buscar música: {e}",
+        )
 
 @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED, tags=["Catálogo"])
 def criar_musica(payload: MusicaCreate):
