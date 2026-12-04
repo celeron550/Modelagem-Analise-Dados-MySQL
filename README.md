@@ -188,7 +188,7 @@ A suíte de testes utiliza pytest e TestClient conectados diretamente ao MySQL r
 
 cd backend
 pytest -v
-
+```
 
 
 
