@@ -56,7 +56,7 @@ Como Executar o Projeto Localmente
 
 1. Clonar o repositório
 
-git clone [https://github.com/celeron550/musicrate.git](https://github.com/celeron550/musicrate.git)
+git clone https://github.com/celeron550/musicrate.git
 cd musicrate
 
 2. Configurar os Bancos de Dados no MySQL
