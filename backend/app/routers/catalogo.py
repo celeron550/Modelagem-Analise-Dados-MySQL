@@ -41,7 +41,6 @@ def detalhe_musica(id_musica: int):
             )
         return MusicaDetalheOut(**row)
 
-
 @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED)
 def criar_musica(payload: MusicaCreate):
     """Insere nova música no catálogo com transação atômica."""
