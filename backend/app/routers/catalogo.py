@@ -41,19 +41,6 @@ def detalhe_musica(id_musica: int):
             )
         return MusicaDetalheOut(**row)
 
-            raise HTTPException(
-                status_code=status.HTTP_404_NOT_FOUND,
-                detail="Música não encontrada",
-            )
-
-    except HTTPException:
-        raise
-    except Exception as e:
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Erro ao buscar música: {e}",
-        )
-
 @router.post("", response_model=dict, status_code=status.HTTP_201_CREATED)
 def criar_musica(payload: MusicaCreate):
     """Insere nova música no catálogo com transação atômica."""
