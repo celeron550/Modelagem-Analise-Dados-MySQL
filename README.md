@@ -26,7 +26,7 @@ O projeto separa a carga analítica (OLAP) da operação transacional (OLTP) em 
 ## Estrutura de Diretórios
 
 ```text
-Modelagem-Analise-Dados-MySQL/
+musicrate/
 ├── database/
 │   ├── 01_schema_analise.sql      # Criação do banco db_analise_musica e tabelas analíticas
 │   ├── 02_dados_spotify.sql       # Carga inicial dos dados musicais do Spotify
@@ -56,8 +56,8 @@ Como Executar o Projeto Localmente
 
 1. Clonar o repositório
 
-git clone [https://github.com/celeron550/Modelagem-Analise-Dados-MySQL.git](https://github.com/celeron550/Modelagem-Analise-Dados-MySQL.git)
-cd Modelagem-Analise-Dados-MySQL
+git clone [https://github.com/celeron550/musicrate.git](https://github.com/celeron550/musicrate.git)
+cd musicrate
 
 2. Configurar os Bancos de Dados no MySQL
 Certifique-se de que o serviço do MySQL esteja ativo e execute os scripts SQL na ordem abaixo para criar os schemas, popular os dados e registrar a trigger de auditoria:
